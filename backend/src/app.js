@@ -20,11 +20,13 @@ const app = express();
 connectDB();
 
 // Security & logging
-app.use(helmet({ crossOriginResourcePolicy: false }));
-app.use(cors({
-  origin: process.env.CORS_ORIGIN || '*',
-  credentials: true,
-}));
+app.use(helmet({ crossOriginResourcePolicy: true }));
+app.use(
+  cors({
+    origin: 'https://urban-service-provider.vercel.app',
+    credentials: true,
+  }),
+);
 app.use(morgan('tiny'));
 
 // Body parsing
@@ -39,7 +41,9 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/contact', contactRoutes);
 
 // Health check
-app.get('/', (req, res) => res.json({ status: 'ok', message: 'USP API is running' }));
+app.get('/', (req, res) =>
+  res.json({ status: 'ok', message: 'USP API is running' }),
+);
 
 // Error handlers
 app.use(notFound);
